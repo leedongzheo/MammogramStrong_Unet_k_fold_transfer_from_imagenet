@@ -19,8 +19,8 @@ GLOBAL_MIN_AREA_DEFAULT = 143.5
 # Mean và Std chuẩn cho bộ 3 kênh (Original, CLAHE, Gamma)
 # NORM_MEAN = [0.1608, 0.1751, 0.1216]
 # NORM_STD  = [0.2526, 0.2466, 0.1983]
-NORM_MEAN = [0.2512, 0.2741, 0.1900]
-NORM_STD = [0.2775, 0.2605, 0.2203]
+NORM_MEAN = [0.485, 0.456, 0.406]
+NORM_STD  = [0.229, 0.224, 0.225]
 # --- HELPER FUNCTIONS ---
 def get_clean_breast_mask(image):
     if len(image.shape) == 3:
@@ -490,9 +490,11 @@ class EnsembleModel(nn.Module):
 def get_dataloaders(aug_mode='none', state='train', fold_idx=0):   
     print(f"\n[INFO] Initializing Dataloaders for FOLD {fold_idx} | Augmentation: {aug_mode.upper()}")
     # 0. Lấy Mean/Std và Metadata của Fold hiện tại
-    stats = FOLD_STATS[fold_idx]
-    norm_mean = stats['mean']
-    norm_std = stats['std']
+    # stats = FOLD_STATS[fold_idx]
+    # norm_mean = stats['mean']
+    # norm_std = stats['std']
+	norm_mean = NORM_MEAN
+	norm_std = NORM_STD
     metadata_csv = FOLD_METADATA[fold_idx]
     # 1. Định nghĩa Transform dựa trên mode
     if aug_mode == 'strong':

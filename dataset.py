@@ -493,8 +493,8 @@ def get_dataloaders(aug_mode='none', state='train', fold_idx=0):
     # stats = FOLD_STATS[fold_idx]
     # norm_mean = stats['mean']
     # norm_std = stats['std']
-	norm_mean = NORM_MEAN
-	norm_std = NORM_STD
+    norm_mean = NORM_MEAN
+    norm_std = NORM_STD
     metadata_csv = FOLD_METADATA[fold_idx]
     # 1. Định nghĩa Transform dựa trên mode
     if aug_mode == 'strong':

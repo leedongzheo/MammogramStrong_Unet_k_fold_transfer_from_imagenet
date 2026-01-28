@@ -43,6 +43,9 @@ WEIGHT_DECAY2=0.05
 # weight_decay = 1e-6  # Regularization term to prevent overfitting
 INPUT_IMAGE_WIDTH = 640
 INPUT_IMAGE_HEIGHT = 640
+# imagenet
+NORM_MEAN = [0.485, 0.456, 0.406]
+NORM_STD  = [0.229, 0.224, 0.225]
 NUM_CLASSES = 1
 # BETA = (0.99, 0.999)
 BETA = (0.9, 0.999)

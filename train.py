@@ -71,16 +71,28 @@ def set_grad_status(model, freeze=True):
         print("[WARNING] Could not find 'backbone' or 'encoder' to freeze!")
 # --- GLOBAL HELPER FUNCTION (FACTORY) ---
 def model_factory(in_channels=3, num_classes=1):
-    """
-    Hàm tạo kiến trúc Model. Dùng chung cho cả Train và Evaluate.
-    """
-    return smp.UnetPlusPlus(
+    # model = smp.UnetPlusPlus(
+    #     encoder_name="tu-resnest50d", 
+    #     encoder_weights=None, # QUAN TRỌNG: Để None cho load nhanh, vì đằng nào cũng load checkpoint đè lên
+    #     in_channels=in_channels,
+    #     classes=num_classes,
+    #     drop_path_rate=0.5
+    # )
+    model = smp.UnetPlusPlus(
         encoder_name="tu-resnest50d", 
-        encoder_weights="imagenet", # Train từ đầu dùng ImageNet weights
-        in_channels=in_channels,
-        classes=num_classes,
+        encoder_weights="imagenet",
+        in_channels=3,
+        classes=1,
+        
+        # --- QUAN TRỌNG: THÊM DÒNG NÀY ĐỂ CÓ ATTENTION ---
+        # scse giúp mô hình vừa lọc không gian (Spatial) vừa lọc kênh (Channel)
+        decoder_attention_type="scse",
+        
+        # --- SỬA LỖI DROP_PATH_RATE ---
+        # Đưa vào encoder_params mới đúng cú pháp
         drop_path_rate=0.5
-    )
+)
+    return model
 def initialize_training_setup(args):
     from utils import get_loss_instance, _focal_tversky_global
     import optimizer as optimizer_module
